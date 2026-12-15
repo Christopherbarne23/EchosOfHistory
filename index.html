@@ -1,73 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>History Portfolio</title>
- <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+
+    <!-- MOBILE RESPONSIVE DESIGN -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>History Portfolio</title>
+
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<nav>
-<h1>Chris's History and Computer Science Portfolio</h1>
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <h1>クリス・バーンズ</h1>
 
-<ul>
-<li><a class="active" href="index.html">Home</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="projects.html">Projects</a></li>
-<li><a href="resume.html">Resume</a></li>
-<li><a href="contact.html">Contact</a></li>
+        <ul>
+            <li><a class="active" href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="contact.html">Contact</a></li>
 
-<li class="dropdown">
-<a href="resources.html">Resources ▾</a>
-<ul class="dropdown-menu">
-<li><a href="philosophy.html">Philosophy</a></li>
-<li><a href="history.html">History</a></li>
-<li><a href="government.html">Government</a></li>
-</ul>
-</li>
+            <!-- DROPDOWN MENU -->
+            <li class="dropdown">
+                <a href="resources.html">Resources ▾</a>
 
-</ul>
-</nav>
+                <ul class="dropdown-menu">
+                    <li><a href="philosophy.html">Philosophy</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="government.html">Government</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
 
-<section id="home">
-<h2>Home</h2>
-<p>Welcome to my professional history portfolio website.</p>
-<img class="fade-img" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f">
-</section>
+    <!-- HOMEPAGE -->
+    <section id="home">
 
-<section id="contact">
-<h2>To Contact Creator Please Fill in the Infomation</h2>
+        <h2 class="welcome-title">Welcome</h2>
 
-<form id="contactForm">
-<input type="text" placeholder="Your Name" required>
-<input type="email" placeholder="Your Email" required>
-<textarea placeholder="Message" required></textarea>
-<button type="submit">Send</button>
-</form>
+        <img class="fade-img logo"
+             src="logo.png"
+             alt="Chris Barnes Logo">
 
-<p id="message"></p>
-</section>
+    </section>
 
-<script>
-document.getElementById("contactForm").addEventListener("submit",function(e){
-e.preventDefault();
-document.getElementById("message").innerText="Message sent successfully!";
-});
+    <!-- CONTACT SECTION -->
+    <section id="contact">
 
-const images=document.querySelectorAll(".fade-img");
+        <h2>Contact Us</h2>
 
-const observer=new IntersectionObserver((entries)=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("show");
-}
-});
-});
+        <form id="contactForm">
 
-images.forEach(img=>observer.observe(img));
-</script>
+            <input type="text"
+                   placeholder="Your Name"
+                   aria-label="Your Name"
+                   required>
+
+            <input type="email"
+                   placeholder="Your Email"
+                   aria-label="Your Email"
+                   required>
+
+            <textarea placeholder="Message"
+                      aria-label="Message"
+                      required></textarea>
+
+            <button type="submit">Send</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // CONTACT FORM
+        document.getElementById("contactForm")
+        .addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            document.getElementById("message").innerText =
+            "Message entered successfully!";
+
+        });
+
+        // IMAGE ANIMATION
+        const images = document.querySelectorAll(".fade-img");
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        });
+
+        images.forEach(img => observer.observe(img));
+
+    </script>
 
 </body>
 </html>
